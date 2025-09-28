@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Career Counselling & Guidance</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #f8f9fa, #d6e4f0);
+      color: #333;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    h1, h2 {
+      color: #004080;
+      text-align: center;
+    }
+
+    .intro-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .intro {
+      flex: 1;
+      background: #ffffffcc;
+      padding: 25px;
+      border-left: 6px solid #004080;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .intro p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .intro-images {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      gap: 15px;
+      margin-left: 20px;
+    }
+
+    .intro-images img {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    @media (min-width: 768px) {
+      .intro-wrapper {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+      .intro-images {
+        display: flex;
+      }
+    }
+
+    .steps-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .step {
+      background: #ffffff;
+      padding: 25px;
+      border: 1px solid #004080;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.07);
+      text-align: center;
+    }
+
+    .step h3 {
+      margin-top: 15px;
+      color: #004080;
+    }
+
+    .step p {
+      margin: 10px 0 0;
+    }
+
+    .step-number {
+      font-weight: bold;
+      background: #004080;
+      color: #fff;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .step img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    @media (min-width: 768px) {
+      .steps-box {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Career Counselling and Guidance</h1>
+
+    <div class="intro-wrapper">
+      <div class="intro">
+        <p>
+          Are you a student searching for the perfect career direction? A recent graduate unsure of your next steps? A working professional seeking to advance your career? Or perhaps an executive ready to re-enter the workforce after a career break?
+        </p>
+        <p>
+          No matter where you are on your career journey, let us help you define a path towards professional fulfillment with our best career counselling in India. Our mission is to empower you with the confidence and clarity to make informed decisions, unlock your true potential, and achieve long-term success and satisfaction in your career.
+        </p>
+      </div>
+
+      <div class="intro-images">
+        <img src= "{{url_for('static', filename='cc4.jpg')}}"   alt="Career Counselling Image 1" />
+              </div>
+    </div>
+
+    <h2>Steps to Find the Right Career Path for You</h2>
+
+    <div class="steps-box">
+      <div class="step">
+        <div class="step-number">STEP - 1</div>
+        <img src= "{{url_for('static', filename='cc1.jpg')}}"   alt="Career Test Image">
+        <h3>Career Tests & Reports</h3>
+        <p>
+          Take online career tests at your convenience and instantly download detailed reports analyzing your strengths, interests, and potential career paths.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">STEP - 2</div>
+         <img src= "{{url_for('static', filename='cc2.jpg')}}"   alt="Counselling Session Image">
+        <h3>Report Analysis & Counselling</h3>
+        <p>
+          Our expert counsellors analyze your results, explain key insights, answer your questions, and provide clarity on your career direction through live sessions.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">STEP - 3</div>
+         <img src= "{{url_for('static', filename='cc3.jpg')}}"  alt="Career Recommendation Image">
+        <h3>Career Options & Recommendations</h3>
+        <p>
+          Receive a personalized career roadmap with customized education and job recommendations that align with your skills, interests, and long-term success.
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

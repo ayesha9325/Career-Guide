@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Career Counselling & Guidance</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #f8f9fa, #d6e4f0);
+      color: #333;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    h1, h2 {
+      color: #004080;
+      text-align: center;
+    }
+
+    .intro-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .intro {
+      flex: 1;
+      background: #ffffffcc;
+      padding: 25px;
+      border-left: 6px solid #004080;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .intro p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .intro-images {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      gap: 15px;
+      margin-left: 20px;
+    }
+
+    .intro-images img {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    @media (min-width: 768px) {
+      .intro-wrapper {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+      .intro-images {
+        display: flex;
+      }
+    }
+.middle-section {
+  background-color: #ffffffcc;
+  border-left: 6px solid #6a1b9a;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 10px 0 40px 0; /* Top margin reduced */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  position: relative;
+  top: -20px; /* This shifts it upward */
+}
+
+
+    .middle-section h2 {
+      color: #6a1b9a;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .middle-section p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .card {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      flex: 1 1 300px;
+      max-width: 320px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #6a1b9a;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+    }
+
+    .steps-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .step {
+      background: #ffffff;
+      padding: 25px;
+      border: 1px solid #004080;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.07);
+      text-align: center;
+    }
+
+    .step h3 {
+      margin-top: 15px;
+      color: #004080;
+    }
+
+    .step p {
+      margin: 10px 0 0;
+    }
+
+    .step-number {
+      font-weight: bold;
+      background: #004080;
+      color: #fff;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .step img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    @media (min-width: 768px) {
+      .steps-box {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .benefits-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .benefits-text {
+      flex: 1;
+    }
+
+    .benefits-text ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .benefits-text li::before {
+      content: "\2714";
+      color: green;
+      margin-right: 8px;
+    }
+
+    .benefits-text li {
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+    }
+
+    .benefits-img {
+      flex: 1;
+      text-align: center;
+    }
+
+    .benefits-img img {
+      max-width: 60%;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Personality Development</h1>
+
+    <div class="intro-wrapper">
+      <div class="intro">
+        <p>
+          In a world where first impressions and interpersonal skills are key, a well-developed personality can open doors to countless opportunities. SetMyCareer’s Personality Development program is crafted to help individuals discover their unique strengths, tackle personal challenges, and build confidence. Through assessments, personalized reports, and actionable insights, we empower you to become the best version of yourself.
+        </p>
+        <p>
+          No matter where you are on your career journey, let us help you define a path towards professional fulfillment with our best career counselling in India. Our mission is to empower you with the confidence and clarity to make informed decisions, unlock your true potential, and achieve long-term success and satisfaction in your career.
+        </p>
+      </div>
+
+      <div class="intro-images">
+        <img src= "{{url_for('static', filename='https://setmycareer.com/img/personality-development-hero.webp')}}"   alt="Personality Development Image 1" />
+      </div>
+    </div>
+
+   
+
+    <h2>Steps to Find the Right Career Path for You</h2>
+
+    <div class="steps-box">
+      <div class="step">
+        <div class="step-number">STEP - 1</div>
+        <img src="https://setmycareer.com/img/personality-development-1.svg" alt="Career Test Image">
+        <h3>Assessment</h3>
+        <p>
+         We start with personality tests to conduct a comprehensive evaluation of your current personality traits, strengths, and areas for improvement. This allows us to customize the program to fit your unique goals and needs.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">STEP - 2</div>
+        <img src="https://setmycareer.com/img/personality-development-3.svg" alt="Counselling Session Image">
+        <h3>Reports and Self-awareness</h3>
+        <p>
+          Our personalized reports highlight your strengths and weaknesses, giving you a clearer picture of yourself. This self-awareness helps you set achievable goals and track your progress.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">STEP - 3</div>
+        <img src="https://setmycareer.com/img/personality-development-2.svg" alt="Career Recommendation Image">
+        <h3>Ongoing Support and Feedback</h3>
+        <p>
+          We offer ongoing support and feedback through one-on-one coaching sessions, helping you understand your strengths and how to work on your weaknesses. This ensures you stay on track with your development plan and can apply your new skills effectively in real-world situations.
+        </p>
+      </div>
+    </div>
+  </div>
+ <!-- ✅ INSERTED MIDDLE SECTION START -->
+    <div class="middle-section">
+      <h2 style="font-weight: 800; font-size: 2rem; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">The Benefits of Personality Growth</h2>
+      <div class="benefits-section">
+        <div class="benefits-text" style="display: flex; flex-direction: column; justify-content: flex-start; padding-top: 5px;">
+          <ul style="margin-top: 0; margin-bottom: 0;">
+            <p style="margin-bottom: 10px;">Personality development provides the foundation for meaningful progress in both personal and professional life. By focusing on self-improvement and interpersonal skills, you can discover your true potential and create lasting success.</p>
+            <li><strong>Enhanced Communication Skills:</strong> Strengthen your ability to express ideas clearly and confidently.</li>
+            <li><strong>Increased Confidence:</strong> Overcome self-doubt and build a more assertive and positive self-image.</li>
+            <li><strong>Improved Emotional Intelligence:</strong> Gain insights into managing your emotions and understanding others better.</li>
+            <li><strong>Career Advancement:</strong> Position yourself as a capable, well-rounded professional.</li>
+          </ul>
+        </div>
+        <div class="benefits-img">
+         <img src= "{{url_for('static', filename='pd2.jpg')}}" alt="Graduate Success Image">
+        </div>
+      </div>
+    </div>
+    <!-- ✅ INSERTED MIDDLE SECTION END -->
+
+</body>
+</html>

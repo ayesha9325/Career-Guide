@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITI Stream Guidance</title>
+  <style>
+    body {font-family: Arial, sans-serif;margin: 0;padding: 0;background: #ffffff;color: #4b0082;overflow-x: hidden;}
+    .navbar {display: flex;justify-content: space-between;align-items: center;background-color: #4b0082;color: white;padding: 1rem 2rem;}
+    .navbar h2 {margin: 0;}
+    .navbar ul {list-style: none;display: flex;gap: 1.5rem;margin: 0;padding: 0;}
+    .navbar ul li a {color: white;text-decoration: none;font-weight: bold;transition: color 0.3s;}
+    .navbar ul li a:hover {color: #d1b3ff;}
+    .section {padding: 2rem;}
+    .career-section {background-color: #0d1b3e;color: white;padding: 60px 20px;}
+    .career-container {max-width: 1200px;margin: 0 auto;display: flex;flex-wrap: wrap;gap: 40px;align-items: flex-start;justify-content: space-between;}
+    .career-text {flex: 1 1 500px;}
+    .career-text h2 {font-size: 2rem;margin-bottom: 10px;}
+    .underline {width: 80px;height: 3px;background-color: red;margin-bottom: 20px;}
+    .career-text p {font-size: 1rem;line-height: 1.6;margin-bottom: 15px;}
+    .career-images {flex: 1 1 400px;display: grid;grid-template-columns: repeat(2, 1fr);gap: 15px;}
+    .career-images img {width: 100%;height: auto;border-radius: 10px;object-fit: cover;box-shadow: 0 4px 8px rgba(0,0,0,0.2);}
+    h1, h2, h3 {color: #006400;}
+    .container {display: flex;flex-direction: row;padding: 20px;gap: 20px;align-items: flex-start;}
+    .text-section {flex: 1;text-align: justify;}
+    .image-section {flex: 1;display: flex;justify-content: center;align-items: center;}
+    .image-section img {width: 100%;max-width: 600px;border-radius: 10px;box-shadow: 0 4px 8px rgba(0,0,0,0.2);}
+    .auto-slider-container {
+  width: 100%;
+  max-width: 1000px;
+  height: 400px;
+  overflow: hidden;
+  margin: 40px auto;
+  border-radius: 10px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+.auto-slider-wrapper {
+  display: flex;
+  width: fit-content;
+  animation: slideLeft 20s linear infinite;
+}
+
+.auto-slide {
+  width: 1000px;
+  height: 400px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Animation keyframes */
+@keyframes slideLeft {
+  0%   { transform: translateX(0); }
+  20%  { transform: translateX(0); }
+
+  25%  { transform: translateX(-1000px); }
+  45%  { transform: translateX(-1000px); }
+
+  50%  { transform: translateX(-2000px); }
+  70%  { transform: translateX(-2000px); }
+
+  75%  { transform: translateX(-3000px); }
+  95%  { transform: translateX(-3000px); }
+
+  100% { transform: translateX(0); }
+}
+ #resources {padding: 60px 20px;background: #fff;margin-bottom: 60px;}
+    .resource-container {max-width: 1200px;margin: auto;}
+    h2 {text-align: center;font-size: 2.5em;margin-bottom: 40px;color: #333;}
+    .resources-grid {display: grid;grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));gap: 30px;justify-items: center;}
+    .resource-box {background:#e6d6ff;padding: 25px;border-radius: 16px;width: 100%;max-width: 340px;box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);transition: transform 0.3s ease, box-shadow 0.3s ease;animation: fadeUp 0.6s ease forwards;opacity: 0;}
+    .resource-box:hover {transform: scale(1.03);box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);}
+    .resource-box:nth-child(1) { animation-delay: 0.2s; }
+    .resource-box:nth-child(2) { animation-delay: 0.4s; }
+    .resource-box:nth-child(3) { animation-delay: 0.6s; }
+    .resource-box:nth-child(4) { animation-delay: 0.8s; }
+    .resource-box:nth-child(5) { animation-delay: 1s; }
+    .resource-box:nth-child(6) { animation-delay: 1.2s; }
+    @keyframes fadeUp {0%{opacity:0;transform:translateY(30px);}100%{opacity:1;transform:translateY(0);}}
+    footer {background: #4b0082;color: white;text-align: center;padding: 1rem;}
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="logo">CAREER GUIDE</div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">About Us</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="career-section">
+  <div class="career-container">
+    <div class="career-text">
+      <h1>Career Guidance for ITI Students</h1>
+      <div class="underline"></div>
+      <p>ITI courses provide hands-on, skill-based technical training for various trades, preparing you for early employment in industries or opportunities for higher education and certifications. This platform helps you explore suitable trades, government/private jobs, and future study paths after ITI.</p>
+      <p>Choose trades like Electrician, Fitter, Welder, COPA, Mechanic, and more with confidence, with structured guidance, resources, and expert counseling to help you plan your technical career effectively.</p>
+    </div>
+    <div class="career-images">
+      <img src="{{ url_for('static', filename='iti1.jpeg') }}" alt="ITI Workshop">
+      <img src="{{ url_for('static', filename='iti2.jpeg') }}" alt="ITI Practical Training">
+      <img src="{{ url_for('static', filename='iti3.jpeg') }}" alt="ITI Tools Practice">
+      <img src="{{ url_for('static', filename='iti4.jpeg') }}" alt="ITI Student Project">
+    </div>
+  </div>
+</section>
+
+<section id="poses">
+  <h2>All about ITI Education</h2>
+  <div class="container">
+    <div class="text-section">
+      <h2>ITI Stream Overview</h2>
+      <p>Industrial Training Institutes (ITI) provide practical training in various trades, enabling students to acquire job-ready skills, certifications, and technical knowledge for direct industry placement or further skill enhancement.</p>
+      <h3>Electrician</h3>
+      <p>Focuses on electrical wiring, maintenance, and repair of household and industrial systems, offering direct employment opportunities in government and private sectors.</p>
+      <h3>Fitter</h3>
+      <p>Involves assembly and fitting of machinery parts, maintenance of equipment, and mechanical operations in industries.</p>
+      <h3>Welder</h3>
+      <p>Provides skills in gas and arc welding, metal joining techniques, and safety practices, opening opportunities in fabrication industries.</p>
+      <h3>COPA</h3>
+      <p>Computer Operator and Programming Assistant focuses on computer operations, software basics, and office tools, preparing students for entry-level IT jobs.</p>
+      <h3>Mechanic</h3>
+      <p>Focuses on vehicle repair, maintenance, and service, creating opportunities in automotive workshops and industries.</p>
+      <h3>Career Prospects</h3>
+      <p>ITI graduates can pursue direct employment in industries, prepare for government technical roles, or enroll in advanced skill courses and certifications for career growth.</p>
+    </div>
+    <div class="image-section">
+      <img src="{{ url_for('static', filename='iti_flow.jpg') }}" alt="ITI Class Training">
+    </div>
+  </div>
+</section>
+
+ <h2>Top Colleges</h2>
+<div class="auto-slider-container">
+   
+  <div class="auto-slider-wrapper">
+    <img src="{{ url_for('static', filename='iti6.jpeg') }}" class="auto-slide" alt="ITI Campus 1">
+    <img src="{{ url_for('static', filename='iti7.jpeg') }}" class="auto-slide" alt="ITI Campus 2">
+    <img src="{{ url_for('static', filename='iti8.jpeg') }}" class="auto-slide" alt="ITI Campus 3">
+    <img src="{{ url_for('static', filename='iti9.jpeg') }}" class="auto-slide" alt="ITI Campus 4">
+  </div>
+</div>
+
+
+<section id="resources">
+  <div class="resource-container">
+    <h2>Student Resources</h2>
+    <div class="resources-grid">
+      <article class="resource-box">
+        <h3>Trade Selection</h3>
+        <ul>
+          <li><a href="https://www.careers360.com/courses-certifications/articles/iti-courses-after-10th-which-one-to-choose-blog" target="_blank">Choosing Right Trade in ITI</a></li>
+          <li><a href="https://www.shiksha.com/engineering/iti-chp" target="_blank">Future Scope of Each Trade</a></li>
+          <li><a href="https://www.careerguide.com/career/career-options/vocational-courses/iti-courses-after-10th" target="_blank">Top ITI Trades</a></li>
+        </ul>
+      </article>
+      <article class="resource-box">
+        <h3>Exam Preparation</h3>
+        <ul>
+          <li><a href="https://www.ncvtmis.gov.in/" target="_blank">ITI Syllabus and Exams (NCVT)</a></li>
+          <li><a href="https://www.sarkariexam.com/iti-question-papers/282363" target="_blank">Sample Papers and Previous Papers</a></li>
+          <li><a href="https://www.dgt.gov.in/" target="_blank">ITI Entrance Resources</a></li>
+        </ul>
+      </article>
+      <article class="resource-box">
+        <h3>Government Jobs</h3>
+        <ul>
+          <li><a href="https://www.fresherslive.com/search-jobs/iti" target="_blank">Jobs after ITI</a></li>
+          <li><a href="https://www.freshersnow.com/latest-psu-jobs/" target="_blank">PSU and Government Jobs</a></li>
+          <li><a href="https://www.apprenticeshipindia.gov.in/" target="_blank">Apprenticeship Opportunities</a></li>
+        </ul>
+      </article>
+      <article class="resource-box">
+        <h3>Skill Development</h3>
+        <ul>
+          <li><a href="https://www.skillindia.gov.in/" target="_blank">Skill India Courses</a></li>
+          <li><a href="https://internshala.com/" target="_blank">Internship Resources</a></li>
+          <li><a href="https://www.dgt.gov.in/content/project-bank" target="_blank">ITI Project Ideas</a></li>
+        </ul>
+      </article>
+      <article class="resource-box">
+        <h3>Higher Education</h3>
+        <ul>
+          <li><a href="https://www.shiksha.com/vocational-courses/articles/after-iti-courses-blogId-34647" target="_blank">Courses after ITI</a></li>
+          <li><a href="https://www.careerindia.com/courses/after-iti-courses-higher-studies-026380.html" target="_blank">Higher Studies Opportunities</a></li>
+          <li><a href="https://www.nios.ac.in/school-education/vocational-education.aspx" target="_blank">NIOS Vocational Courses</a></li>
+        </ul>
+      </article>
+      <article class="resource-box">
+        <h3>Downloads & Tools</h3>
+        <ul>
+          <li><a href="https://drive.google.com/file/d/1fMvhFTGChb1RPHLfswslI3geHf-XYuZT/view?usp=sharing" target="_blank">ITI Study Planner (PDF)</a></li>
+          <li><a href="https://www.careerindia.com/important-dates/" target="_blank">Important Dates Calendar</a></li>
+          <li><a href="https://www.mindler.com/career-library/aptitude-tests" target="_blank">Skill Assessment Quiz</a></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 ITI Career Guide | Designed for your bright technical future</p>
+</footer>
+</body>
+</html>

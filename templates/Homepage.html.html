@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Guidance - School Students</title>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+      body, html {
+      font-family: 'Segoe UI', sans-serif;
+      scroll-behavior: smooth;
+      text-align: center;
+      background-color: #f2f8ff;
+    }
+    .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #4b0082; /* deep purple */
+  color: white;
+  padding: 1rem 2rem;
+}
+
+    .navbar h2 {
+     margin: 0;
+	 color:white;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      margin: 0;
+      padding: 0;
+    }
+
+.navbar ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+   .navbar ul li a:hover {
+      color: #d1b3ff; /* light purple on hover */
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: white;
+      margin-bottom: 10px;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      padding: 0;
+    }
+    .nav-links li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+    .nav-links li a:hover {
+      color: #0059b3;
+    }
+    .hero-section {
+      height: 90vh;
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        url('https://images.unsplash.com/photo-1588072432836-e10032774350') no-repeat center center/cover;
+      color: white;
+      text-align: center;
+      padding-top: 150px;
+    }
+    .hero-section h1 {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+    .hero-section p {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+    .cta-button {
+      background-color: #0059b3;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: background 0.3s ease;
+    }
+    .cta-button:hover {
+      background-color: #003f7d;
+    }
+    .why-choose {
+      padding: 60px 20px;
+      background-color: #f9f9f9;
+    }
+    .why-choose h2 {
+      font-size: 32px;
+      margin-bottom: 40px;
+    }
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    .feature {
+      background: white;
+      padding: 20px;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .services-section {
+      padding: 60px 20px;
+      background: #ffffff;
+    }
+    .services-section h2 {
+      font-size: 32px;
+      margin-bottom: 50px;
+    }
+    .service-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 40px auto;
+      max-width: 1000px;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      background: linear-gradient(135deg, #e3f2fd, #ffffff);
+      transition: transform 0.3s ease;
+    }
+    .service-box:hover {
+      transform: scale(1.02);
+    }
+    .service-box:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+    .service-text {
+      flex: 1;
+      padding: 0 30px;
+    }
+    .service-text h3 {
+      font-size: 28px;
+      color: #003f7d;
+    }
+    .service-text p {
+      font-size: 18px;
+      margin: 15px 0;
+    }
+    .explore-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: #6a0dad;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .explore-btn:hover {
+      background-color: #7b2ff7;
+    }
+    .special-services {
+      padding: 60px 20px;
+      background: #e6d6ff;
+    }
+    .special-services h2 {
+      font-size: 32px;
+      margin-bottom: 40px;
+      color: #003f7d;
+    }
+    .special-grid {
+      max-width: 1000px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+      gap: 30px;
+    }
+    .special-box {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    .special-box h3 {
+      font-size: 24px;
+      color: #003f7d;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+    .special-box p {
+      font-size: 17px;
+      line-height: 1.5;
+      color: #333;
+    }
+    .testimonials {
+      padding: 60px 20px;
+      background-color: #eaf3ff;
+    }
+    .testimonial-slider {
+      position: relative;
+      max-width: 600px;
+      margin: auto;
+    }
+    .testimonial {
+      display: none;
+      font-size: 18px;
+      padding: 20px;
+    }
+    .testimonial.active {
+      display: block;
+    }
+    .btn-group {
+      margin-top: 20px;
+    }
+    .testimonial-btn {
+      display: inline-block;
+      margin: 0 5px;
+      width: 12px;
+      height: 12px;
+      background-color:  white;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .testimonial-btn.active {
+      background-color: #eaf3ff;
+    }
+   footer {
+  background: #4b0082;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+}
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="logo">CAREER GUIDE</div>
+  <ul class="nav-links">
+    <li><a href="{{ url_for('homepage') }}">Home</a></li>
+    <li><a href="{{ url_for('services_page') }}">Services</a></li>
+    
+    <li><a href="{{ url_for('contact_page') }}">Contact</a></li>
+  </ul>
+</nav>
+
+
+  <header class="hero-section" data-aos="fade-up">
+    <h1>Find the Right Career Path</h1>
+    <p>Empowering school students with expert guidance and assessments.</p>
+
+   <a href="{{ url_for('register_page') }}" class="cta-button">Start Your Journey</a>
+
+
+  </header>
+
+  <section class="special-services" data-aos="fade-up">
+    <h2>Why Choose Us ?</h2>
+    <div class="special-grid">
+      
+  <div class="special-box">
+  <h3>Career Counselling<br></h3>
+  <p>Foster your career growth with world-class career assessments and expert guidance.</p>
+ <a href= "{{ url_for('career_counselling') }}" style="display: inline-block; margin-top: 10px; padding: 10px 20px; background-color: #6a0dad; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">Explore</a>
+
+</div>
+
+      <div class="special-box">
+        <h3>Psychological Counselling</h3>
+        <p>Elevate your mental health and well-being with the support of professional psychological counselling.</p>
+ <a href= "{{ url_for('psychological_development') }}" style="display: inline-block; margin-top: 10px; padding: 10px 20px; background-color:#6a0dad; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;"> Explore</a>
+      </div>
+      <div class="special-box">
+        <h3>Study<br>Personality Development</h3>
+        <p>Enhance your confidence, communication skills, and personal growth for success in every aspect of life.</p>
+ <a href= "{{ url_for('personality_development') }}" style="display: inline-block; margin-top: 10px; padding: 10px 20px; background-color: #6a0dad; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">            Explore</a>
+      </div>
+    </div>
+  </section>
+
+ 
+
+ 
+  
+<footer style="text-align: center; padding: 20px; background-color: #f2f2f2;">
+  <img src= "{{url_for('static', filename='img.jpg')}}"  
+  alt="Career Guidance Pillars" style="max-width: 100%; height: auto;">
+  <p style="margin-top: 10px; font-size: 14px; color: #555;">
+    © 2025 CareerCompass. All rights reserved.
+  </p>
+
+
+    
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    function showTestimonial(index) {
+      const testimonials = document.querySelectorAll(".testimonial");
+      const buttons = document.querySelectorAll(".testimonial-btn");
+      testimonials.forEach(t => t.classList.remove("active"));
+      buttons.forEach(b => b.classList.remove("active"));
+      testimonials[index].classList.add("active");
+      buttons[index].classList.add("active");
+    }
+  </script>
+
+<section style="padding: 40px 20px; background-color:  #e6d6ff; text-align: center;">
+  <h2 style="font-size: 32px; color: #003f7d; margin-bottom: 30px;">Career Guidance Videos After 10th</h2>
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
+    
+    <div style="width: 320px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 10px; background: white; overflow: hidden;">
+      <iframe width="320" height="180" src="https://www.youtube.com/embed/KLjfQ1Y5B2g" title="Career Guidance After 10th - Types of Job and Courses" frameborder="0" allowfullscreen></iframe>
+      <h3 style="font-size: 18px; padding: 10px; color: #0059b3;">Career Guidance After 10th - Types of Job and Courses</h3>
+    </div>
+    
+    <div style="width: 320px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 10px; background: white; overflow: hidden;">
+      <iframe width="320" height="180" src="https://www.youtube.com/embed/hcgYv0HgTig" title="What to do after 10th? Career options in Science, Commerce, and Arts" frameborder="0" allowfullscreen></iframe>
+      <h3 style="font-size: 18px; padding: 10px; color: #0059b3;">What to do after 10th? Career options in Science, Commerce, and Arts</h3>
+    </div>
+    
+    <div style="width: 320px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 10px; background: white; overflow: hidden;">
+      <iframe width="320" height="180" src="https://www.youtube.com/embed/rKlRw3hXpjs" title="CAREER GUIDANCE | How To Choose Your CAREER" frameborder="0" allowfullscreen></iframe>
+      <h3 style="font-size: 18px; padding: 10px; color: #0059b3;">CAREER GUIDANCE | How To Choose Your CAREER</h3>
+    </div>
+    
+    <div style="width: 320px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 10px; background: white; overflow: hidden;">
+      <iframe width="320" height="180" src="https://www.youtube.com/embed/0kOin7GLPYk" title="NOW WHAT AFTER 10th/12th? | BEST CAREER GUIDANCE ADVICE" frameborder="0" allowfullscreen></iframe>
+      <h3 style="font-size: 18px; padding: 10px; color: #0059b3;">NOW WHAT AFTER 10th/12th? | BEST CAREER GUIDANCE ADVICE</h3>
+    </div>
+
+    <div style="width: 320px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 10px; background: white; overflow: hidden;">
+      <iframe width="320" height="180" src="https://www.youtube.com/embed/pNsO1yi1JhI" title="Which Stream after 10th? | Best Career Guidance" frameborder="0" allowfullscreen></iframe>
+      <h3 style="font-size: 18px; padding: 10px; color: #0059b3;">Which Stream after 10th? | Best Career Guidance</h3>
+    </div>
+
+  </div>
+</section>
+
+
+ 
+<footer>
+</footer>
+</body>
+</html>

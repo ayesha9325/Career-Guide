@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Psychological Counselling</title>
+  <style>
+    /* Reset and base */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+     background: linear-gradient(to right, #f8f9fa, #d6e4f0);
+
+      color: #333;
+    }
+    a {
+      color: #4a90e2;
+      text-decoration: none;
+    }
+    h1,h2,h3,h4 {
+      margin-top: 0;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Container */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 2rem 0;
+    }
+
+    /* Hero Section */
+    header.hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 4rem 1rem;
+      text-align: center;
+      border-radius: 0 0 60px 60px;
+    }
+    header.hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+    header.hero p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 1.15rem;
+      line-height: 1.5;
+    }
+    header.hero button {
+      margin-top: 2rem;
+      background: #ff6f61;
+      border: none;
+      color: white;
+      padding: 0.8rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    header.hero button:hover {
+      background: #ff4a3d;
+    }
+
+    /* Section Titles */
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      font-size: 2rem;
+      color: #444;
+    }
+    .section-subtitle {
+      max-width: 600px;
+      margin: 0 auto 3rem auto;
+      font-size: 1.1rem;
+      color: #666;
+    }
+
+    /* Process Section */
+    .process {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    .process-step {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      width: 280px;
+      box-shadow: 0 4px 15px rgb(0 0 0 / 0.1);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .process-step:hover {
+      transform: translateY(-10px);
+    }
+    .process-step .icon {
+      font-size: 3rem;
+      color: #764ba2;
+      margin-bottom: 1rem;
+    }
+    .process-step h3 {
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #333;
+    }
+    .process-step p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    /* Benefits Section */
+    .benefits-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 1.8rem;
+      margin-bottom: 4rem;
+    }
+    .benefit-item {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 3px 10px rgb(0 0 0 / 0.1);
+      text-align: center;
+      transition: box-shadow 0.3s ease;
+    }
+    .benefit-item:hover {
+      box-shadow: 0 5px 20px rgb(0 0 0 / 0.15);
+    }
+    .benefit-item h4 {
+      color: #764ba2;
+      margin-bottom: 0.7rem;
+    }
+    .benefit-item p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    /* Pricing Section */
+    .pricing {
+      background: #764ba2;
+      color: white;
+      padding: 3rem 1rem;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 600px;
+      margin: 3rem auto 5rem auto;
+    }
+    .pricing h2 {
+      margin-bottom: 1rem;
+    }
+    .pricing p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+    .pricing .price {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .pricing small {
+      display: block;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    /* Experts Section */
+    .experts {
+      margin-bottom: 4rem;
+    }
+    .experts-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .expert-card {
+      background: white;
+      border-radius: 15px;
+      padding: 1.5rem;
+      width: 240px;
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+      text-align: center;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    .expert-card:hover {
+      transform: translateY(-8px);
+    }
+    .expert-photo {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border: 3px solid #764ba2;
+    }
+    .expert-name {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 0.3rem;
+    }
+    .expert-role {
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    /* Services Section */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    .service-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgb(0 0 0 / 0.07);
+      padding: 1rem;
+      text-align: center;
+      cursor: default;
+      transition: box-shadow 0.3s ease;
+    }
+    .service-card:hover {
+      box-shadow: 0 4px 20px rgb(0 0 0 / 0.15);
+    }
+    .service-logo {
+      font-size: 3rem;
+      color: #764ba2;
+      margin-bottom: 0.7rem;
+    }
+    .service-name {
+      font-weight: 600;
+      color: #444;
+    }
+
+    /* Challenges Columns */
+    .challenges {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    .challenge-column {
+      background: white;
+      border-radius: 15px;
+      padding: 1.8rem;
+      box-shadow: 0 3px 12px rgb(0 0 0 / 0.1);
+    }
+    .challenge-column h3 {
+      margin-bottom: 1rem;
+      color: #764ba2;
+      border-bottom: 2px solid #764ba2;
+      padding-bottom: 0.3rem;
+    }
+    .challenge-list {
+      list-style-type: none;
+      padding-left: 0;
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+    .challenge-list li {
+      margin-bottom: 0.5rem;
+      padding-left: 1rem;
+      position: relative;
+    }
+    .challenge-list li::before {
+      content: '•';
+      color: #ff6f61;
+      position: absolute;
+      left: 0;
+    }
+
+    /* How We Do It */
+    .how-we-do {
+      background: #eef2f7;
+      border-radius: 15px;
+      padding: 3rem 2rem;
+      margin-bottom: 5rem;
+      text-align: center;
+    }
+    .how-steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .how-step {
+      background: white;
+      border-radius: 15px;
+      width: 280px;
+      box-shadow: 0 3px 15px rgb(0 0 0 / 0.12);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .how-step:hover {
+      transform: translateY(-8px);
+    }
+    .how-step .icon {
+      font-size: 3.5rem;
+      color: #ff6f61;
+      margin-bottom: 1rem;
+    }
+    .how-step h4 {
+      margin-bottom: 1rem;
+      color: #333;
+      font-weight: 700;
+    }
+    .how-step p {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.4;
+    }
+
+    /* Psychometric Assessment Section */
+    .assessment {
+      background: white;
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      box-shadow: 0 5px 20px rgb(0 0 0 / 0.1);
+      max-width: 700px;
+      margin: 0 auto 5rem auto;
+      text-align: center;
+    }
+    .assessment h2 {
+      margin-bottom: 1.5rem;
+      color: #764ba2;
+    }
+    .assessment p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      color: #444;
+    }
+    .assessment button {
+      padding: 0.9rem 2.2rem;
+      background: #764ba2;
+      border: none;
+      border-radius: 30px;
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .assessment button:hover {
+      background: #5a3682;
+    }
+
+    /* Footer */
+    footer {
+      background: #333;
+      color: #ddd;
+      padding: 2rem 1rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .process, .benefits-list, .challenges, .how-steps {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container">
+      <h1>Psychological Counselling for Your Well-Being</h1>
+      <p>
+        Mental health is a key component of overall well-being. Our services help you manage stress, anxiety, depression, and relationship difficulties, fostering resilience and personal growth. With experienced professionals guiding you, develop healthier coping strategies and work towards a balanced, fulfilling life.
+      </p>
+      
+	  
+    </div>
+  </header>
+
+  <!-- What is Psychological Counselling -->
+  <section class="container">
+    <h2 class="section-title">What Is Psychological Counselling?</h2>
+    <p class="section-subtitle">
+      Psychological counselling is a confidential, non-judgmental therapeutic process where skilled counsellors actively listen and help you develop practical strategies to manage emotional, mental, and behavioural challenges. Whether stress, social anxiety, depression, or personal conflicts, counselling supports your emotional health and well-being.
+    </p>
+	
+  </section>
+
+  <!-- What Do We Help With? Services -->
+  <section class="container">
+    <h2 class="section-title">What Do We Help With?</h2>
+    <div class="services-grid" aria-label="List of counselling services">
+      <div class="service-card">
+        <div class="service-logo">🧠</div>
+        <div class="service-name">ADHD</div>
+      </div>
+      <div class="service-card">
+        <div class="service-logo">😡</div>
+        <div class="service-name">Anger Management</div>
+      </div>
+      <div class="service-card">
+        <div class="service-logo">😰</div>
+        <div class="service-name">Anxiety Relief</div>
+      </div>
+      <div class="service-card">
+        <div class="service-logo">🔄</div>
+        <div class="service-name">Bipolar</div>
+      </div>
+      <div class="service-card">
+        <div class="service-logo">☁️</div>
+        <div class="service-name">Depression Care</div>
+      </div>
+      <div class="service-card">
+        <div class="service-logo">❤️</div>
+        <div class="service-name">Couple Therapy</div>
+      </div>
+      <div class="service-card">
+        <div class="service-logo">💆‍♂️</div>
+        <div class="service-name">Stress Management</div>
+      </div>
+      <div class="service-card">
+        <div class="service-logo">🕊️</div>
+        <div class="service-name">Trauma & Grief Healing</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Challenges Impacting Well-being -->
+  <section class="container">
+    <h2 class="section-title">What's Impacting Your Well-Being?</h2>
+    <div class="challenges" aria-label="Challenges categories">
+      <div class="challenge-column">
+        <h3>Work-Life</h3>
+		 <div class="icon">
+     <img src= "{{url_for('static', filename='worklife.jpg')}}"  alt="Counsellor Image" style="display:block; margin: 10px 0; max-width:100%; height:auto;"></div>
+        <ul class="challenge-list">
+          <li>Work pressure</li>
+          <li>Difficulty handling manager</li>
+          <li>Productivity</li>
+          <li>Relationship with colleagues</li>
+          <li>Management skills</li>
+          <li>Workplace communication</li>
+          <li>Loss of confidence</li>
+          <li>Career progression</li>
+          <li>Time management</li>
+          <li>Goal setting</li>
+          <li>Work-life balance</li>
+        </ul>
+      </div>
+      <div class="challenge-column">
+        <h3>Personal-Life</h3>
+		<div class="icon"><img src="{{ url_for('static', filename='personallife.jpg') }}" 
+      alt="Counsellor Image" style="display:block; margin: 10px 0; max-width:100%; height:auto;"></div>
+        <ul class="challenge-list">
+          <li>Stress management</li>
+          <li>Depression & Anxiety</li>
+          <li>Interpersonal relationships</li>
+          <li>Overthinking/obsessive thinking</li>
+          <li>Childhood traumas</li>
+          <li>Social anxiety</li>
+          <li>Self-improvement</li>
+          <li>Improve focus and concentration</li>
+          <li>Trauma & grief</li>
+          <li>Setting boundaries</li>
+          <li>Sleep difficulties</li>
+        </ul>
+      </div>
+      <div class="challenge-column">
+        <h3>Parenting</h3>
+		<div class="icon">
+       <img src= "{{url_for('static', filename='parenting.jpg')}}"   alt="Counsellor Image" style="display:block; margin: 10px 0; max-width:100%; height:auto;"></div>
+        <ul class="challenge-list">
+          <li>Parenting issues</li>
+          <li>Study-related issues</li>
+          <li>Behavioral issues and social skills</li>
+          <li>Emotional stability issues</li>
+          <li>Learning adaptability and coping mechanisms</li>
+          <li>Family interpersonal and relational problems</li>
+          <li>Communication issues/introversion</li>
+          <li>Career progression</li>
+          <li>Struggling with negative belief systems</li>
+          <li>Anger Management</li>
+          <li>Low self-esteem</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- How We Do It -->
+  <section class="how-we-do container">
+    <h2 class="section-title">How We Do It?</h2>
+    <div class="how-steps">
+	
+	
+	<div class="how-step" tabindex="0">
+  <div class="icon">
+    <img src= "{{url_for('static', filename='pc.jpg')}}"   alt="Counsellor Image" style="display:block; margin: 10px 0; max-width:100%; height:auto;"></div>
+  <h4>Step 1: Choose Your Counsellor</h4>
+  <p>
+    Browse through our curated list of skilled psychologists and choose the one that best fits your preferences and needs. Each profile provides insights into their specializations and approach, helping you make an informed decision about who will best support your mental health journey.
+  </p>
+  </div>
+        <div class="how-step" tabindex="0">
+        <div class="icon">
+           <img src= "{{url_for('static', filename='pc2.jpg')}}"   alt="Counsellor Image" style="display:block; margin: 10px 0; max-width:100%; height:auto;"></div>
+        <h4>Step 2: Consultation Session</h4>
+        <p>Schedule a detailed 60-minute consultation with your chosen psychological counsellor. During this session, you’ll discuss your concerns, goals, and personal history. This thorough discussion allows the psychologist to understand your unique situation and develop a personalized therapy plan just for you./p>
+      </div>
+      <div class="how-step" tabindex="0">
+        <div class="icon">
+           <img src= "{{url_for('static', filename='pc3.jpg')}}"   alt="Counsellor Image" style="display:block; margin: 10px 0; max-width:100%; height:auto;"></div>
+        <h4>Step 3: Plan Your Path Forward</h4>
+        <p>After the consultation, you'll get a detailed plan that includes the next steps, meeting frequency, and an overview of your therapy process. This ensures you have a clear roadmap and know exactly what to expect as you proceed.</p>
+      </div>
+    </div>
+  </section>
+
+<footer style="
+  display: flex; 
+  flex-wrap: wrap; 
+  align-items: center; 
+  justify-content: center; 
+  padding: 40px; 
+  background: #f9f9f9; 
+  color: #4B0082; 
+  font-family: Arial, sans-serif;">
+
+  <div style="
+    flex: 1; 
+    max-width: 600px; 
+    background-color: #fff; 
+    padding: 30px; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+    margin: 10px;">
+    
+    <h2 style="font-size: 28px; margin-bottom: 20px; color: #800080;">
+      Benefits of Psychological Counselling
+    </h2>
+    
+    <p style="margin-bottom: 20px; font-size: 16px; line-height: 1.6;">
+      Engaging in psychological counselling offers numerous advantages that can significantly improve your quality of life. By providing a safe space for exploration and self-reflection, counselling empowers you to address emotional challenges and fosters personal development. Here are the key benefits you can look forward to:
+    </p>
+    
+    <ul style="list-style: none; padding: 0;">
+      <li style="margin-bottom: 15px;">
+        <strong style="display: block; font-size: 18px; margin-bottom: 5px;">Enhanced Emotional Well-Being</strong>
+        Develop healthier coping mechanisms and emotional resilience.
+      </li>
+      <li style="margin-bottom: 15px;">
+        <strong style="display: block; font-size: 18px; margin-bottom: 5px;">Improved Relationships</strong>
+        Learn to communicate effectively and resolve conflicts, leading to stronger connections with others.
+      </li>
+      <li style="margin-bottom: 15px;">
+        <strong style="display: block; font-size: 18px; margin-bottom: 5px;">Personal Growth</strong>
+        Gain insights into your thoughts and behaviours, promoting self-discovery and personal development.
+      </li>
+      <li style="margin-bottom: 15px;">
+        <strong style="display: block; font-size: 18px; margin-bottom: 5px;">Stress Relief</strong>
+        Acquire tools on how to manage stress and reduce its impact on your daily life.
+      </li>
+      <li style="margin-bottom: 15px;">
+        <strong style="display: block; font-size: 18px; margin-bottom: 5px;">Goal Achievement</strong>
+        Receive guidance and support in setting and achieving personal and professional goals.
+      </li>
+    </ul>
+  </div>
+
+  <div style="
+    flex: 1; 
+    max-width: 600px; 
+    margin: 10px;">
+     <img src= "{{url_for('static', filename='ps4.jpg')}}"  
+         alt="Psychological Counselling" 
+         style="
+          width: 95%; 
+          border-radius: 10px; 
+          box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+  </div>
+
+</footer>

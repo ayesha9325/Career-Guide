@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Services - Career Guide</title>
+    <link rel="stylesheet" href="css/services.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+	/* --- General Styles --- */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: #333;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.8em;
+    font-weight: 700;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.section-description {
+    font-size: 1.15em;
+    color: #666;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px;
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05em;
+    transition: all 0.3s ease;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: #007bff; /* Primary blue */
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+}
+
+/* --- Navbar --- */
+ .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #4b0082; /* deep purple */
+  color: white;
+  padding: 1rem 2rem;
+}
+
+.navbar h2 {
+  margin: 0;
+  color:white;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.navbar ul li a:hover {
+  color: #d1b3ff; /* light purple on hover */
+}
+
+
+.navbar ul li a:hover::after,
+.navbar ul li a.active::after {
+    width: 100%;
+}
+
+.navbar ul li a:hover,
+.navbar ul li a.active {
+    color: #007bff;
+}
+
+/* --- Hero Header --- */
+.hero-header {
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('/static/service.jpg') no-repeat center center/cover;
+    color: #fff;
+    text-align: center;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent overlay */
+}
+
+.hero-header h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 4em;
+    margin-bottom: 20px;
+    font-weight: 700;
+    animation: fadeInDown 1s ease-out;
+}
+
+.hero-header p {
+    font-size: 1.5em;
+    margin-bottom: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    animation: fadeInUp 1s ease-out;
+}
+
+/* --- Services Intro Section --- */
+.services-intro {
+    background-color:#d1b3ff;;
+    border-bottom: 1px solid #eee;
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.intro-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.intro-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.intro-card i {
+    font-size: 3.5em;
+    color: #007bff;
+    margin-bottom: 20px;
+}
+
+.intro-card h3 {
+    font-size: 1.6em;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.intro-card p {
+    font-size: 1em;
+    color: #777;
+}
+
+/* --- Main Services Grid --- */
+.main-services {
+    background-color:#d1b3ff;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.service-item {
+    background: #fff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.service-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.service-link {
+    text-decoration: none;
+    color: inherit;
+    display: block; /* Make the entire card clickable */
+    width: 100%;
+}
+
+.service-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 25px;
+    font-size: 3.2em;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Specific icon colors */
+.science-icon { background-color: #27ae60; } /* Green */
+.commerce-icon { background-color: #e67e22; } /* Orange */
+.arts-icon { background-color: #9b59b6; }     /* Purple */
+.polytechnic-icon { background-color: #3498db; } /* Blue */
+.iti-icon { background-color: #c0392b; }      /* Red */
+
+.service-item h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.9em;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.service-item p {
+    font-size: 1.05em;
+    color: #666;
+    margin-bottom: 25px;
+    flex-grow: 1; /* Allows paragraph to take available space */
+}
+
+
+
+
+
+
+
+/* --- Footer --- 
+.footer {
+    background-color:#4b0082;
+    color: black;
+    padding: 30px 0;
+    text-align: center;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+} */
+.footer {
+  background: #4b0082;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+}
+
+.social-links a {
+    color: #fff;
+    font-size: 1.6em;
+    margin: 0 15px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #007bff;
+    transform: translateY(-3px);
+}
+
+/* --- Animations --- */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 992px) {
+    .navbar .container {
+        flex-direction: column;
+    }
+    .navbar ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .navbar ul li {
+        margin: 0 15px 10px;
+    }
+
+    .hero-header h1 {
+        font-size: 3em;
+    }
+    .hero-header p {
+        font-size: 1.3em;
+    }
+
+    .section-title {
+        font-size: 2.2em;
+    }
+    .section-description {
+        font-size: 1em;
+    }
+
+    .intro-grid, .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-header {
+        height: 60vh;
+    }
+    .hero-header h1 {
+        font-size: 2.5em;
+    }
+    .hero-header p {
+        font-size: 1.1em;
+    }
+
+    .section-padding {
+        padding: 60px 0;
+    }
+
+    .testimonial-card {
+        max-width: 90%; /* Allow cards to take more width on smaller screens */
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar h2 {
+        font-size: 1.5em;
+    }
+    .navbar ul li {
+        margin: 0 10px 5px;
+    }
+    .navbar ul li a {
+        font-size: 0.95em;
+    }
+
+    .hero-header {
+        height: 50vh;
+    }
+    .hero-header h1 {
+        font-size: 2em;
+    }
+    .hero-header p {
+        font-size: 0.95em;
+    }
+
+    .btn-primary {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+
+    .intro-grid, .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 2.5em;
+    }
+
+    .service-item h3 {
+        font-size: 1.6em;
+    }
+
+    .testimonial-card {
+        padding: 20px;
+    }
+    .testimonial-card .quote {
+        font-size: 1em;
+    }
+}
+	</style>
+</head>
+<body>
+  <nav class="navbar">
+  <div class="logo">CAREER GUIDE</div>
+  <ul class="nav-links">
+    <li><a href="{{ url_for('homepage') }}">Home</a></li>
+    <li><a href="{{ url_for('services_page') }}">Services</a></li>
+   
+    <li><a href="{{ url_for('contact_page') }}">Contact</a></li>
+  </ul>
+</nav>
+
+    <header class="hero-header">
+        <div class="hero-overlay">
+            <div class="container">
+                <h1>Unlock Your Potential. Choose Your Future.</h1>
+                <p>Comprehensive career guidance and counseling services tailored for Class 10 students.</p>
+                <a href="#services-overview" class="btn btn-primary">Explore Our Programs</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="services-overview" class="section-padding services-intro">
+        <div class="container">
+            <h2 class="section-title">Guiding Your Next Big Step</h2>
+            <p class="section-description">
+                Choosing the right academic path after Class 10 can feel daunting. We provide expert guidance
+                to help students and parents navigate these crucial decisions, ensuring a future aligned
+                with interests, strengths, and aspirations.
+            </p>
+            <div class="intro-grid">
+                <div class="intro-card">
+                    <i class="fas fa-search"></i>
+                    <h3>Self-Discovery</h3>
+                    <p>Identify your unique strengths, interests, and personality type.</p>
+                </div>
+                <div class="intro-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Stream Clarity</h3>
+                    <p>Understand each stream (Science, Commerce, Arts) and their career prospects.</p>
+                </div>
+                <div class="intro-card">
+                    <i class="fas fa-route"></i>
+                    <h3>Personalized Path</h3>
+                    <p>Develop a clear roadmap for your academic and career journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding main-services bg-light">
+        <div class="container">
+            <h2 class="section-title">Our Specialized Guidance Programs</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <a href="/services/sc_stream" class="service-link">
+                        <div class="service-icon science-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h3>Science Stream Guidance</h3>
+                        <p>In-depth insights for PCM, PCB, and PCMB options. Explore careers in Engineering, Medicine, Research, and Technology.</p>
+                        
+                    </a>
+                </div>
+                <div class="service-item">
+                    <a href="/services/commerce" class="service-link">
+                    <div class="service-icon commerce-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Commerce Stream Guidance</h3>
+                    <p>Guidance for CA, CS, BBA, B.Com, and other business-related fields. Ideal for aspiring entrepreneurs and finance professionals.</p>
+                    </a>
+                </div>
+                <div class="service-item">
+                    <a href="/services/arts" class="service-link">
+                    <div class="service-icon arts-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Arts Stream Guidance</h3>
+                    <p>Discover opportunities in Humanities, Creative Arts, Design, Journalism, Law, and Civil Services. Unleash your creativity.</p>
+                 </a>
+                </div>
+                <div class="service-item">
+                    <a href="/services/Polytechnic" class="service-link">
+                    <div class="service-icon polytechnic-icon">
+                        <i class="fas fa-screwdriver"></i>
+                    </div>
+                    <h3>Polytechnic Guidance</h3>
+                    <p>Guidance on various diploma courses leading to direct employment in technical fields. A practical and job-oriented path.</p>
+                </a>
+                   
+                </div>
+                <div class="service-item">
+                     <a href="/services/ITI" class="service-link">
+                    <div class="service-icon iti-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>ITI Course Guidance</h3>
+                    <p>Explore Industrial Training Institute (ITI) courses for skilled trades and immediate employment opportunities. Hands-on training.</p>
+             </a>
+                </div>
+            </div>
+        </div>
+    </section>
+<!--
+    <section class="section-padding testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Students Say</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial-card">
+                    <p class="quote">"Career Guide helped me realize my true potential in Science. I'm now confidently pursuing my engineering dreams!"</p>
+                    <div class="author-info">
+                        <span class="author-name">Ravi Kumar</span>
+                        <span class="author-stream"> - Science Stream</span>
+                    </div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"I was confused about Commerce, but their clear guidance made me passionate about finance. Now I'm thriving!"</p>
+                    <div class="author-info">
+                        <span class="author-name">Priya Sharma</span>
+                        <span class="author-stream"> - Commerce Stream</span>
+                    </div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"ITI was the right choice for me, and Career Guide helped me see that. I'm building a solid career thanks to them."</p>
+                    <div class="author-info">
+                        <span class="author-name">Arjun Singh</span>
+                        <span class="author-stream"> - ITI Course</span>
+                    </div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+                 <div class="testimonial-card">
+                    <p class="quote">"The Arts stream felt risky, but Career Guide showed me the vast opportunities. I'm now studying design and loving it!"</p>
+                    <div class="author-info">
+                        <span class="author-name">Sneha Reddy</span>
+                        <span class="author-stream"> - Arts Stream</span>
+                    </div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-nav">
+                <button class="prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+-->
+
+  <footer>
+  </footer>
+    <script>
+	document.addEventListener('DOMContentLoaded', () => {
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+        root: null, // viewport
+        rootMargin: '0px',
+        threshold: 0.1 // Trigger when 10% of the element is visible
+    };
+
+    const observerCallback = (entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('fade-in'); // Example for a general fade-in
+                observer.unobserve(entry.target);
+            }
+        });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+    // Apply the observer to sections you want to animate on scroll
+    document.querySelectorAll('.services-intro, .main-services, .testimonials').forEach(section => {
+        section.classList.add('hidden-for-animation'); // Add a class to hide initially
+        observer.observe(section);
+    });
+
+    // CSS for hidden-for-animation (add this to your CSS)
+    /*
+    .hidden-for-animation {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .hidden-for-animation.fade-in {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    */
+
+
+    // Testimonial Slider
+    const testimonialSlider = document.querySelector('.testimonial-slider');
+    const testimonialCards = document.querySelectorAll('.testimonial-card');
+    const prevBtn = document.querySelector('.slider-nav .prev');
+    const nextBtn = document.querySelector('.slider-nav .next');
+
+    let currentIndex = 0;
+
+    function showTestimonial(index) {
+        // Hide all cards
+        testimonialCards.forEach(card => card.classList.remove('active'));
+
+        // Calculate offset to center the current card in the slider's view
+        // We'll calculate the transform based on the desired card's position relative to the container
+        const cardWidth = testimonialCards[0].offsetWidth + (parseFloat(getComputedStyle(testimonialCards[0]).marginLeft) * 2); // Get card width + margin
+        const sliderWidth = testimonialSlider.offsetWidth;
+        const offset = (sliderWidth / 2) - (cardWidth / 2); // Calculate offset to center the card
+
+        // Adjust index for looping
+        if (index >= testimonialCards.length) {
+            currentIndex = 0;
+        } else if (index < 0) {
+            currentIndex = testimonialCards.length - 1;
+        } else {
+            currentIndex = index;
+        }
+
+        // Show the active card
+        testimonialCards[currentIndex].classList.add('active');
+
+        // Center the active card in the slider
+        // This is tricky with flex and auto margins for centering.
+        // A common approach is to use `scrollIntoView` or dynamically set `transform: translateX`
+        // Given the simple setup, let's just make the active card visible and allow its auto margin to center it.
+        // For a true carousel, you'd calculate precise `translateX` based on card widths.
+        // For this simple example, we'll rely on the card's `max-width` and `margin: auto` to center.
+    }
+
+    prevBtn.addEventListener('click', () => {
+        showTestimonial(currentIndex - 1);
+    });
+
+    nextBtn.addEventListener('click', () => {
+        showTestimonial(currentIndex + 1);
+    });
+
+    // Initialize slider
+    if (testimonialCards.length > 0) {
+        showTestimonial(0); // Show the first testimonial initially
+    }
+
+    // Auto-slide functionality (optional)
+    setInterval(() => {
+        showTestimonial(currentIndex + 1);
+    }, 7000); // Change testimonial every 7 seconds
+});</script>
+</body>
+</html>
